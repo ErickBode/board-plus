@@ -1,0 +1,19 @@
+.note-raster-host{position:fixed;left:-100000px;top:0;pointer-events:none;z-index:-1}
+.note-card{position:absolute;overflow:auto;overscroll-behavior:contain;contain:strict;background:#1e1e2e;border:1px solid #585b70;border-radius:4px;color:#cdd6f4;font:16px/1.5 'JetBrains Mono NL',monospace;scrollbar-width:none;user-select:text;cursor:default}
+.note-card::-webkit-scrollbar{display:none}.note-body{padding:8px 46px 24px;min-height:100%;overflow-wrap:break-word}
+.note-body p{margin:0 0 16px}.note-body strong{color:#c6b5db;font-weight:600}.note-body em{color:#89dceb}.note-body a{color:#9399b2;text-decoration:none;cursor:pointer}
+.note-body h1,.note-body h2,.note-body h3,.note-body h4,.note-body h5,.note-body h6{color:#d5d5d5;line-height:1.2;margin:16px 0 20px;font-weight:250;letter-spacing:normal}
+.note-body h1{font-size:1.618em;font-weight:500;margin-top:20px}.note-body h2{font-size:1.462em;font-weight:200}.note-body h3{font-size:1.318em;font-weight:200}.note-body h4{font-size:1.188em}.note-body h5{font-size:1.076em}.note-body h6{font-size:1em}
+.note-body ul,.note-body ol{margin:0 0 16px;padding-left:28px}.note-body li{margin:1px 0}.note-body li p{margin:0}.note-body input[type=checkbox]{accent-color:#9399b2;pointer-events:none}
+.note-body blockquote{margin:0 0 16px;padding:5px 5px 5px 10px;background:#11111b80;border-left:2px solid #9399b2}.note-body blockquote p:last-child{margin-bottom:0}
+.note-body code{font:14px/1.5 'JetBrains Mono NL',monospace;background:#11111b;border-radius:4px;padding:1px 4px}.note-body pre{padding:10px;background:#11111b;overflow:auto;border-radius:6px}.note-body pre code{padding:0}
+.note-body table{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:16px}.note-body td,.note-body th{padding:6px 10px;border:1px solid #313244}.note-body hr{height:1px;border:0;background:#313244;margin:10px 0}
+.note-body img{display:block;max-width:100%;height:auto;border-radius:6px}.note-body .center-images img{margin:auto}.note-body.center-images img{margin:auto}.note-body.center-titles :is(h1,h2,h3,h4,h5,h6){text-align:center}
+.note-body .callout{border:2px solid color-mix(in srgb,var(--callout) 25%,transparent);border-radius:12px;background:color-mix(in srgb,var(--callout) 10%,transparent);margin:0 0 16px;overflow:hidden}.note-body .callout-title{color:var(--callout);font-weight:600;padding:8px;cursor:default}.note-body summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+.note-body .callout-title::before,.note-body summary.callout-title::after{content:'';display:inline-block;background:currentColor;-webkit-mask:var(--callout-icon) center/contain no-repeat;mask:var(--callout-icon) center/contain no-repeat}
+.note-body .callout-title::before{width:1em;height:1em;margin-right:4px;vertical-align:-.14em}
+.note-body summary.callout-title::after{width:.9em;height:.9em;margin-left:4px;vertical-align:-.1em;-webkit-mask-image:var(--chevron-closed);mask-image:var(--chevron-closed)}
+.note-body details.callout[open]>summary.callout-title::after{-webkit-mask-image:var(--chevron-open);mask-image:var(--chevron-open)}.note-body .callout-content{padding:8px 8px 8px}.note-body .callout-title :is(strong,em){color:inherit}.note-body .callout-content>:last-child{margin-bottom:0}.note-filename{font-size:14px;color:#a6adc8;margin-bottom:12px}
+/* "Click to interact": shown at the center of a lone selected note, like Excalidraw's embed hint. */
+.notes-host>.note-hint{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);padding:10px 16px;border:0;border-radius:8px;background:#232329e6;color:#e3e3e8;font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;box-shadow:0 2px 8px #0006;cursor:pointer;white-space:nowrap;z-index:1}
+.notes-host>.note-hint:hover{background:#2e2e36f0}

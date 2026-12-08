@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schema.tauri.app/config/2", "productName": "Board+", "version": "0.4.0",
+  "identifier": "com.erickbode.boardplus",
+  "build": { "frontendDist": "../dist", "devUrl": "http://127.0.0.1:1450", "beforeDevCommand": "npm run dev", "beforeBuildCommand": "npm run build" },
+  "app": {
+    "windows": [],
+    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ipc: http://ipc.localhost 'self' blob: data:; object-src 'none'; frame-src 'none'" }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico", "icons/icon.png"] }
+}

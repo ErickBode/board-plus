@@ -1,0 +1,829 @@
+{
+ "schemaVersion": 1,
+ "name": "Welcome",
+ "camera": {
+  "x": -80,
+  "y": -110,
+  "zoom": 0.85
+ },
+ "theme": "light",
+ "background": "#ffffff",
+ "images": {},
+ "folder": null,
+ "elements": [
+  {
+   "id": "bp-8a74b01d-9150-44e5-81a9-5b596acd6b28",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 445.391845703125,
+   "height": 60,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 965571720,
+   "groupIds": [],
+   "text": "Welcome to Board+",
+   "fontSize": 48,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-d23a8b36-be61-43c5-8696-46eed414104d",
+   "type": "freedraw",
+   "x": 0,
+   "y": 64,
+   "width": 400,
+   "height": 10,
+   "strokeColor": "#f08c00",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 4,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1578864387,
+   "groupIds": [],
+   "angle": 0,
+   "points": [
+    [
+     0,
+     8
+    ],
+    [
+     80,
+     2
+    ],
+    [
+     160,
+     10
+    ],
+    [
+     240,
+     0
+    ],
+    [
+     320,
+     8
+    ],
+    [
+     400,
+     2
+    ]
+   ],
+   "pressures": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "simulatePressure": true,
+   "strokeOptions": {
+    "variability": "variable",
+    "streamline": 0.5
+   }
+  },
+  {
+   "id": "bp-ae41da4e-7bc7-4afe-96a7-52fd23ed5901",
+   "type": "text",
+   "x": 0,
+   "y": 100,
+   "width": 1300,
+   "height": 25,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 16942019,
+   "groupIds": [],
+   "text": "An infinite whiteboard for maps, plans and notes. Your boards are plain files in the data folder next to Board+.exe.",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": true
+  },
+  {
+   "id": "bp-4837db87-c624-445f-93de-61f896c88bd0",
+   "type": "rectangle",
+   "x": 0,
+   "y": 760,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 732234145,
+   "groupIds": [],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "bp-f520ca8a-9dfa-4f4e-9ecc-4efb1672904b",
+   "type": "text",
+   "x": 5,
+   "y": 792.5,
+   "width": 190,
+   "height": 25,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1678941919,
+   "groupIds": [],
+   "text": "Idea",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "lineHeight": 1.25,
+   "wrapText": true,
+   "containerId": "bp-4837db87-c624-445f-93de-61f896c88bd0"
+  },
+  {
+   "id": "bp-aac20b37-52ce-4e93-9eef-f521ad2d0f50",
+   "type": "ellipse",
+   "x": 380,
+   "y": 755,
+   "width": 200,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1864833254,
+   "groupIds": []
+  },
+  {
+   "id": "bp-2433b129-0660-4490-b811-432f767a9bbe",
+   "type": "text",
+   "x": 414.28932188134524,
+   "y": 792.6446609406726,
+   "width": 131,
+   "height": 25,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 998374797,
+   "groupIds": [],
+   "text": "Plan",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "lineHeight": 1.25,
+   "wrapText": true,
+   "containerId": "bp-aac20b37-52ce-4e93-9eef-f521ad2d0f50"
+  },
+  {
+   "id": "bp-0d1ed447-beed-41b5-a11b-6df914f4de6b",
+   "type": "diamond",
+   "x": 760,
+   "y": 745,
+   "width": 200,
+   "height": 120,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1604440322,
+   "groupIds": []
+  },
+  {
+   "id": "bp-ecf12555-2b51-4011-8af7-d562961f8b84",
+   "type": "text",
+   "x": 815,
+   "y": 792.5,
+   "width": 90,
+   "height": 25,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1548734475,
+   "groupIds": [],
+   "text": "Ship it?",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "lineHeight": 1.25,
+   "wrapText": true,
+   "containerId": "bp-0d1ed447-beed-41b5-a11b-6df914f4de6b"
+  },
+  {
+   "id": "bp-6c54e7ca-cb87-4272-9585-94c58c75900c",
+   "type": "arrow",
+   "x": 200,
+   "y": 805,
+   "width": 180,
+   "height": 1,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 2049259638,
+   "groupIds": [],
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "elbowed": false,
+   "bezier": true,
+   "roundness": {
+    "type": 2
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     81,
+     0
+    ],
+    [
+     99,
+     0
+    ],
+    [
+     180,
+     0
+    ]
+   ],
+   "startBinding": "bp-4837db87-c624-445f-93de-61f896c88bd0",
+   "endBinding": "bp-aac20b37-52ce-4e93-9eef-f521ad2d0f50",
+   "angle": 0
+  },
+  {
+   "id": "bp-ad7cc9ee-732f-4dab-836d-4f8fa2049c7c",
+   "type": "arrow",
+   "x": 580,
+   "y": 805,
+   "width": 180,
+   "height": 1,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 336937625,
+   "groupIds": [
+    "bp-a1f3a623-9527-41cf-9d9d-34c12b770b82"
+   ],
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "elbowed": false,
+   "bezier": true,
+   "roundness": {
+    "type": 2
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     81,
+     0
+    ],
+    [
+     99,
+     0
+    ],
+    [
+     180,
+     0
+    ]
+   ],
+   "startBinding": "bp-aac20b37-52ce-4e93-9eef-f521ad2d0f50",
+   "endBinding": "bp-0d1ed447-beed-41b5-a11b-6df914f4de6b",
+   "angle": 0
+  },
+  {
+   "id": "bp-02fb6799-1bfa-4626-b826-26ab02496842",
+   "type": "text",
+   "x": 1000,
+   "y": 790,
+   "width": 264.9598388671875,
+   "height": 25,
+   "strokeColor": "#868e96",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 273796672,
+   "groupIds": [],
+   "text": "← try moving these shapes",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-3d52f3b0-42bb-4992-815c-83ff451b1c23",
+   "type": "embeddable",
+   "x": 1340,
+   "y": 170,
+   "width": 420,
+   "height": 500,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1253675815,
+   "groupIds": [],
+   "roundness": {
+    "type": 3
+   },
+   "customData": {
+    "markdown": "# Your data\n\n- Boards: `data/boards`\n- Images: `data/images`\n- Settings: `data/settings.json`\n\n**Settings → Open folder** shows where it is.\n\nBack up the `data` folder to keep all your boards.\n\nYou can delete this board at any time.",
+    "mdProps": {
+     "useObsidianDefaults": true
+    }
+   }
+  },
+  {
+   "id": "bp-9f252e33-7590-41a4-9e10-7704d888d1c3",
+   "type": "text",
+   "x": 658.4500045776367,
+   "y": 792.5,
+   "width": 23.099990844726562,
+   "height": 25,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1530198166,
+   "groupIds": [
+    "bp-a1f3a623-9527-41cf-9d9d-34c12b770b82"
+   ],
+   "text": "go",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-617b903e-187f-4da7-beea-db416a8cbddf",
+   "type": "rectangle",
+   "x": 0,
+   "y": 170,
+   "width": 400,
+   "height": 230,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 82102840,
+   "groupIds": [
+    "bp-5c310d88-a1ff-4027-8d2e-a2e85cf135a3"
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "bp-962336f7-9a49-46db-a6ef-80739f418e87",
+   "type": "text",
+   "x": 24,
+   "y": 190,
+   "width": 67.78797912597656,
+   "height": 35,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 182900879,
+   "groupIds": [
+    "bp-5c310d88-a1ff-4027-8d2e-a2e85cf135a3"
+   ],
+   "text": "Draw",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-ff050ca4-11b9-4489-973b-f76909344f68",
+   "type": "text",
+   "x": 24,
+   "y": 240,
+   "width": 352,
+   "height": 125,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1612280153,
+   "groupIds": [
+    "bp-5c310d88-a1ff-4027-8d2e-a2e85cf135a3"
+   ],
+   "text": "Pick a tool in the toolbar or press its key:\nV select · R rectangle · O ellipse\nD diamond · A arrow · L line\nP pencil · T text · E eraser",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": true
+  },
+  {
+   "id": "bp-42a686c8-de15-4963-8bd2-228a59a3f820",
+   "type": "rectangle",
+   "x": 440,
+   "y": 170,
+   "width": 400,
+   "height": 230,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1444790472,
+   "groupIds": [
+    "bp-fe097453-faec-4582-b0ed-4598921efb13"
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "bp-4ea9fc05-cb6b-4170-b9dc-950b7acb83ed",
+   "type": "text",
+   "x": 464,
+   "y": 190,
+   "width": 108.49996948242188,
+   "height": 35,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1492374227,
+   "groupIds": [
+    "bp-fe097453-faec-4582-b0ed-4598921efb13"
+   ],
+   "text": "Connect",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-5010856b-20ce-4a78-b22a-b31b1cbc0ced",
+   "type": "text",
+   "x": 464,
+   "y": 240,
+   "width": 352,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1699138022,
+   "groupIds": [
+    "bp-fe097453-faec-4582-b0ed-4598921efb13"
+   ],
+   "text": "Hover a shape and drag from one of the dots on its sides to draw a connected arrow. Connected arrows follow when you move the shapes.",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": true
+  },
+  {
+   "id": "bp-3537e9ad-83a2-4b17-b7bd-66714465c302",
+   "type": "rectangle",
+   "x": 880,
+   "y": 170,
+   "width": 400,
+   "height": 230,
+   "strokeColor": "#f08c00",
+   "backgroundColor": "#ffec99",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1777573276,
+   "groupIds": [
+    "bp-a89b64b0-bbd2-47b1-8898-3d03fab467ba"
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "bp-5c36f891-df25-42d7-b53b-a3b023b89116",
+   "type": "text",
+   "x": 904,
+   "y": 190,
+   "width": 237.7198944091797,
+   "height": 35,
+   "strokeColor": "#f08c00",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 962781760,
+   "groupIds": [
+    "bp-a89b64b0-bbd2-47b1-8898-3d03fab467ba"
+   ],
+   "text": "Notes and images",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-1d89a80c-c17e-4253-a522-27a81724de65",
+   "type": "text",
+   "x": 904,
+   "y": 240,
+   "width": 352,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 2108788859,
+   "groupIds": [
+    "bp-a89b64b0-bbd2-47b1-8898-3d03fab467ba"
+   ],
+   "text": "Drag images or Markdown (.md) files onto the board. To embed notes from Obsidian, choose your vault in Settings; Board+ only reads it.",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": true
+  },
+  {
+   "id": "bp-0d573499-7b3f-4b1c-a8da-5af3132f6f53",
+   "type": "rectangle",
+   "x": 0,
+   "y": 440,
+   "width": 400,
+   "height": 230,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "#d0bfff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 640690799,
+   "groupIds": [
+    "bp-9929388b-0c08-42af-9583-32e795555392"
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "bp-56e803f4-cc9c-4fd1-959b-1f7a36aa7997",
+   "type": "text",
+   "x": 24,
+   "y": 460,
+   "width": 90.49595642089844,
+   "height": 35,
+   "strokeColor": "#6741d9",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1001835792,
+   "groupIds": [
+    "bp-9929388b-0c08-42af-9583-32e795555392"
+   ],
+   "text": "Library",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-1440fb9c-6940-4d8c-bc0a-1b36655fc1cf",
+   "type": "text",
+   "x": 24,
+   "y": 510,
+   "width": 352,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1234500832,
+   "groupIds": [
+    "bp-9929388b-0c08-42af-9583-32e795555392"
+   ],
+   "text": "Ctrl+O opens Home with your boards and folders. Ctrl+N creates a new board. Drag boards onto folders to organize them.",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": true
+  },
+  {
+   "id": "bp-0b76e843-da88-40c6-9b10-e131398f24de",
+   "type": "rectangle",
+   "x": 440,
+   "y": 440,
+   "width": 400,
+   "height": 230,
+   "strokeColor": "#e03131",
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1510261374,
+   "groupIds": [
+    "bp-768e9c1a-2322-49d5-aa12-615645bf66d8"
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "bp-7076bff1-64af-4030-94d1-9e1a8a965b96",
+   "type": "text",
+   "x": 464,
+   "y": 460,
+   "width": 138.095947265625,
+   "height": 35,
+   "strokeColor": "#e03131",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 107852697,
+   "groupIds": [
+    "bp-768e9c1a-2322-49d5-aa12-615645bf66d8"
+   ],
+   "text": "Shortcuts",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-bb4ead91-91f1-4457-a0ec-c30cec78f540",
+   "type": "text",
+   "x": 464,
+   "y": 510,
+   "width": 352,
+   "height": 100,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 1676147285,
+   "groupIds": [
+    "bp-768e9c1a-2322-49d5-aa12-615645bf66d8"
+   ],
+   "text": "F1 lists every shortcut. Ctrl+Z undo · Ctrl+D duplicate · Ctrl+G group · Shift+1 fit to screen · hold Space and drag to pan.",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": true
+  },
+  {
+   "id": "bp-1131139c-0bf5-4700-b6bc-f1c456a8104f",
+   "type": "rectangle",
+   "x": 880,
+   "y": 440,
+   "width": 400,
+   "height": 230,
+   "strokeColor": "#0c8599",
+   "backgroundColor": "#c3fae8",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 613120897,
+   "groupIds": [
+    "bp-f7eb9727-bc0b-4f4c-90f4-2eb3d6250d47"
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "bp-aa759f70-787c-4772-8b0e-19289f0d7578",
+   "type": "text",
+   "x": 904,
+   "y": 460,
+   "width": 190.9879150390625,
+   "height": 35,
+   "strokeColor": "#0c8599",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 2049635867,
+   "groupIds": [
+    "bp-f7eb9727-bc0b-4f4c-90f4-2eb3d6250d47"
+   ],
+   "text": "AI assistants",
+   "fontSize": 28,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": false
+  },
+  {
+   "id": "bp-9d02e9c9-6800-449f-bea7-4385f081102f",
+   "type": "text",
+   "x": 904,
+   "y": 510,
+   "width": 352,
+   "height": 75,
+   "strokeColor": "#1e1e1e",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 1,
+   "seed": 549795555,
+   "groupIds": [
+    "bp-f7eb9727-bc0b-4f4c-90f4-2eb3d6250d47"
+   ],
+   "text": "Claude can create and edit your boards through MCP. The guide is on the Board+ GitHub page.",
+   "fontSize": 20,
+   "fontFamily": 5,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "lineHeight": 1.25,
+   "wrapText": true
+  }
+ ]
+}

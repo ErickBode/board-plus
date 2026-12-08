@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: source/src-tauri
+
+      - name: Install dependencies
+        working-directory: source
+        run: npm ci
+
+      - name: Test
+        working-directory: source
+        run: |
+          npx tsc --noEmit
+          npm test
+          cargo test --release --manifest-path src-tauri/Cargo.toml
+
+      - name: Build
+        working-directory: source
+        run: npx tauri build --no-bundle
+
+      - name: Package and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $version = $tag.TrimStart('v')
+          $folder = 'release/Board+'
+          New-Item -ItemType Directory -Force $folder | Out-Null
+          Copy-Item source/src-tauri/target/release/board-plus-webview.exe "$folder/Board+.exe"
+          Copy-Item LICENSE, THIRD_PARTY_NOTICES.md $folder
+          $zip = "release/BoardPlus-$version-windows-portable.zip"
+          Compress-Archive -Path $folder -DestinationPath $zip
+          $exeHash = (Get-FileHash "$folder/Board+.exe" -Algorithm SHA256).Hash.ToLower()
+          $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          $log = Get-Content CHANGELOG.md -Raw
+          $match = [regex]::Match($log, "(?ms)^## $([regex]::Escape($version))\s*\r?\n(.*?)(?=^## |\z)")
+          $changes = if ($match.Success) { $match.Groups[1].Value.Trim() } else { 'See CHANGELOG.md.' }
+          $notes = @"
+          $changes
+
+          ## Download
+
+          Download ``BoardPlus-$version-windows-portable.zip``, extract it anywhere and run ``Board+.exe``. Your boards are kept in the ``data`` folder next to it. To update, replace ``Board+.exe`` and keep ``data``.
+
+          **Windows may show "Windows protected your PC" (SmartScreen).** Board+ is not signed with a paid code-signing certificate yet, so Windows does not know the app. Click **More info** → **Run anyway**. [Why this appears](https://github.com/${{ github.repository }}#windows-protected-your-pc--why-it-appears-and-what-to-do).
+
+          Built by GitHub Actions from commit ``${{ github.sha }}``.
+
+          | File | SHA-256 |
+          |---|---|
+          | ``Board+.exe`` | ``$exeHash`` |
+          | ``BoardPlus-$version-windows-portable.zip`` | ``$zipHash`` |
+          "@
+          $notes = ($notes -split "`n" | ForEach-Object { $_ -replace '^          ', '' }) -join "`n"
+          Set-Content -Path release/notes.md -Value $notes -Encoding utf8
+          gh release create $tag $zip --title "Board+ $version" --notes-file release/notes.md

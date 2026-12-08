@@ -1,0 +1,11 @@
+# User data and builds stay out of the repository
+/data/
+/*.exe
+*.pdb
+build.log
+/release/
+
+source/node_modules/
+source/dist/
+source/src-tauri/target/
+source/src-tauri/gen/

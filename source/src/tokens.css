@@ -1,0 +1,8 @@
+:root{--bg:#000;--bg-sheet:#111;--card:rgba(255,255,255,.07);--card-strong:rgba(255,255,255,.09);--card-hover:rgba(255,255,255,.12);--sep:rgba(255,255,255,.07);--text:#f2f2f2;--text-2:rgba(255,255,255,.58);--text-3:rgba(255,255,255,.34);--green:#8ccf7e;--gold:#d6a84f;--orange:#f0883e;--red:#ff5f57;--menu-bg:rgba(30,30,30,.96);--radius:12px;--font:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color-scheme:dark;font-family:var(--font);font-size:13px;color:var(--text);background:var(--bg)}
+:root {
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-8:32px;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+  --font-display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --font-xs:11px; --font-sm:12px; --font-body:13px; --font-title:26px;
+  --motion-fast:120ms; --motion-panel:220ms; --ease-context:cubic-bezier(.22,1,.36,1); --titlebar-height:40px;
+}
