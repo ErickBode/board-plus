@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Arrow and line labels no longer sit on the stroke: the line now leaves a gap under its label, like Excalidraw.
+
 ## 0.4.0
 
 First public release.

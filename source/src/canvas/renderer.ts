@@ -8,13 +8,22 @@ import { textLines,GRID_SIZE,GRID_STEP,type Guide,type TrailPoint } from '../lib
 import { shape,color,radius,roundedRect,gridColors } from './shapes';
 import { ImageTextures } from './textures';
 import { DotGrid } from './dotGrid';
-interface Node {container:Container;signature:string;e:Element;view?:Sprite;text?:Text;level?:number;textureKey?:string;lastSeen:number;mask?:Graphics;placeholder?:Graphics;revision:number;full?:Sprite;fade?:AlphaFilter;detail?:Sprite;cropped?:{base:Texture;key:string;texture:Texture}}
+interface Node {container:Container;signature:string;e:Element;view?:Sprite;text?:Text;level?:number;textureKey?:string;lastSeen:number;mask?:Graphics;placeholder?:Graphics;revision:number;full?:Sprite;fade?:AlphaFilter;detail?:Sprite;gap?:Graphics;gapKey?:string;cropped?:{base:Texture;key:string;texture:Texture}}
 /** Missing-image mark drawn over the canvas, like the native UI layer. */
 interface Mark {icon:Graphics;label:Text;name:string;width:number}
 let photoOffIcon:GraphicsContext|undefined;
 const photoOffContext=()=>photoOffIcon??=new GraphicsContext().svg(photoOff.replace(/currentColor/g,'#ffffff'));
-/** Pixi 8 keeps a Graphics' own context when destroyed with options ({children:true}), and the renderer keeps its GPU data,
- *  so rebuilding a node (every pointer move while drawing) leaked the old geometry. Frees those contexts; the shared icon one stays. */
+const linear=(e:Element)=>e.type==='line'||e.type==='arrow';
+/** Label of each line/arrow: text bound to it (Excalidraw files) or a text sharing a two-element group with it (Board+ and MCP labels). */
+export function arrowLabels(elements:readonly Element[]):Map<string,Element>{const out=new Map<string,Element>(),groups=new Map<string,Element[]>(),lines=new Set<string>();
+  for(const e of elements)if(linear(e))lines.add(e.id);
+  for(const e of elements){if(!linear(e)&&e.type!=='text')continue;if(e.type==='text'&&e.containerId){if(lines.has(e.containerId))out.set(e.containerId,e);continue;}
+    for(const g of e.groupIds??[]){let l=groups.get(g);if(!l)groups.set(g,l=[]);l.push(e);}}
+  for(const l of groups.values())if(l.length===2){const a=l.find(linear),t=l.find(v=>v.type==='text');if(a&&t&&!out.has(a.id))out.set(a.id,t);}
+  return out;}
+/** Outline of `label` (padded) in the local space of `line`'s node, where the line is cut like Excalidraw does under arrow labels. */
+export function labelGap(line:Element,label:Element,pad=5):number[]{const a=line.angle??0,b=label.angle??0,cx=line.x+line.width/2,cy=line.y+line.height/2,tx=label.x+label.width/2,ty=label.y+label.height/2,w=label.width/2+pad,h=label.height/2+pad;
+  return [[-w,-h],[w,-h],[w,h],[-w,h]].flatMap(([x,y])=>{const wx=tx+x*Math.cos(b)-y*Math.sin(b)-cx,wy=ty+x*Math.sin(b)+y*Math.cos(b)-cy;return [wx*Math.cos(-a)-wy*Math.sin(-a)+line.width/2,wx*Math.sin(-a)+wy*Math.cos(-a)+line.height/2];});}
 /** Grid line sets at `zoom`: `every` grid cells, `skip` drops the lines a bolder set draws. See `drawGrid`. */
 export function gridLayers(size:number,step:number,zoom:number,min=10):{every:number;bold:boolean;skip?:number}[]{
   const grow=step>1?step:5,showRegular=size*zoom>=min;let every=step>1?step:grow;while(size*every*zoom<min)every*=grow;
@@ -23,6 +32,8 @@ export function gridLayers(size:number,step:number,zoom:number,min=10):{every:nu
   if(step>1||!showRegular)layers.push({every,bold:step>1});
   return layers;
 }
+/** Pixi 8 keeps a Graphics' own context when destroyed with options ({children:true}), and the renderer keeps its GPU data,
+ *  so rebuilding a node (every pointer move while drawing) leaked the old geometry. Frees those contexts; the shared icon one stays. */
 export function destroyNode(n:{container:Container;fade?:AlphaFilter}){const contexts:GraphicsContext[]=[];const walk=(o:Container)=>{if(o instanceof Graphics&&o.context!==photoOffIcon)contexts.push(o.context);for(const k of o.children)walk(k);};
   walk(n.container);n.container.destroy({children:true});for(const c of contexts)c.destroy();n.fade?.destroy();}
 /** Dashed outline of a rounded rectangle, sampled along its perimeter. */
@@ -35,6 +46,7 @@ function dashedRoundRect(g:Graphics,x:number,y:number,w:number,h:number,r:number
 export interface FrameStats {cpuMs:number;visible:number;total:number;textureMB:number;pending:number}
 export class BoardRenderer {
   /** GPU upload budget per frame: newly decoded image levels are swapped in a few at a time, so a burst of arrivals cannot stall one frame. */
+  private labels=new Map<string,Element>();private labelsFor?:{board:Board;revision:number};
   private uploaded=new WeakSet<object>();private uploadBudget=0;
   app=new Application();world=new Container({isRenderGroup:true});grid=new Graphics();gridLayer=new Container();showGrid=true;gridStyle:GridStyle={...DEFAULT_GRID_STYLE};guides:Guide[]=[];selection=new Graphics();eraserTrail=new Graphics();erasing?:ReadonlySet<string>;trail?:TrailPoint[];marks=new Container();markCache=new Map<string,Mark>();nodes=new Map<string,Node>();index=new SpatialIndex();textures=new ImageTextures();
   board?:Board;camera:Camera={x:0,y:0,zoom:1};media:Record<string,Media>={};visible:Element[]=[];file='';
@@ -99,6 +111,7 @@ export class BoardRenderer {
     const moving=start-this.cameraChangedAt<180;if(moving)this.settleTimer??=setTimeout(()=>{this.settleTimer=undefined;this.invalidate();},200);
     this.app.renderer.background.color=color(board.background,dark);this.world.position.set(-this.camera.x*this.camera.zoom,-this.camera.y*this.camera.zoom);this.world.scale.set(this.camera.zoom);
     const items=this.index.visible(this.viewRect()),active=new Set<string>();this.visible=items.map(v=>v.e);
+    if(this.labelsFor?.board!==board||this.labelsFor.revision!==this.revision){this.labels=arrowLabels(board.elements);this.labelsFor={board,revision:this.revision};}
     const visibleIds=new Set(items.map(v=>v.e.id));for(const [id,n] of this.nodes)if(!visibleIds.has(id))n.container.visible=false;
     // Tessellation is cached in WebGL buffers; ordinary pan/zoom only changes transforms.
     for(const {e,z} of items){let n=this.nodes.get(e.id);
@@ -122,6 +135,7 @@ export class BoardRenderer {
         // like Excalidraw's canvas text (a larger raster minified by the GPU looks pixelated).
         const screenScale=this.camera.zoom*this.dpr,exact=Math.min(4,Math.max(.25,screenScale)),desired=Math.min(4,Math.max(.5,2**Math.ceil(Math.log2(screenScale))));
         {if(moving){if(n.text.resolution<screenScale*.75||n.text.resolution>desired*2)n.text.resolution=desired;}else if(Math.abs(n.text.resolution/exact-1)>.002)n.text.resolution=exact;}}
+      if(linear(e))this.gap(e,n);
       if(e.type==='image')this.image(e,n,active);
       if(e.type==='embeddable'&&n.view){const note=this.noteTexture?.(e,this.camera.zoom*this.dpr);// Texels map 1:1 to device pixels at the raster's scale (roundPixels snaps the quad to the pixel grid).
         n.view.visible=!note?.live;if(note){n.view.texture=note.texture;// A raster of an older size (mid-resize) is stretched to the element until the new one is ready.
@@ -137,6 +151,10 @@ export class BoardRenderer {
     this.lastStats={cpuMs:performance.now()-start,visible:items.length,total:board.elements.length,textureMB:this.textures.bytes/1048576,pending:this.textures.pending.size};this.onFrame(this.lastStats);this.onVisible(this.visible);
     if(keep||fading)this.invalidate();
   }
+  /** Cuts the line under its label (an inverse stencil mask), so the text never sits on the stroke. */
+  private gap(e:Element,n:Node){const t=this.labels.get(e.id),key=t?.text?.trim()?JSON.stringify([t.x,t.y,t.width,t.height,t.angle,e.x,e.y,e.width,e.height,e.angle]):'';if(n.gapKey===key)return;n.gapKey=key;
+    if(n.gap){n.container.mask=null;n.gap.destroy();n.gap=undefined;}if(!t||!key)return;
+    const g=new Graphics().poly(labelGap(e,t)).fill('#fff');n.container.addChild(g);n.container.setMask({mask:g,inverse:true});n.gap=g;}
   image(e:Element,n:Node,active:Set<string>){const m=this.media[e.id];if(!m||m.missing||!n.view)return;
     if(n.view.texture.destroyed||n.cropped?.base.destroyed){n.view.texture=Texture.EMPTY;n.cropped=undefined;}
     // `crop` is in the image's natural pixels; the whole image is loaded and the sprite shows only that part.
