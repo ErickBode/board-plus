@@ -37,7 +37,7 @@ export interface GridStyle {opacity:number;style:'lines'|'dots';snap:boolean}
 export const DEFAULT_GRID_STYLE:GridStyle={opacity:50,style:'lines',snap:false};
 export interface Settings {
   [key:string]:unknown;
-  vaultPath:string;vaultName:string;boardsDir:string;shortcuts:Record<string,string[]>;uiScale:number;pinnedBoards?:string[];snapToObjects?:boolean;keepTool?:boolean;viewMode?:boolean;grid?:GridStyle;
+  vaultPath:string;vaultName:string;boardsDir:string;shortcuts:Record<string,string[]>;uiScale:number;pinnedBoards?:string[];openTabs?:string[];activeTab?:string;snapToObjects?:boolean;keepTool?:boolean;viewMode?:boolean;grid?:GridStyle;
   window?:{x:number;y:number;width:number;height:number;maximized:boolean};
 }
 export interface Entry {file:string;name:string;folder:string;edited:boolean;mtime:number;size:number;thumbnail:string}

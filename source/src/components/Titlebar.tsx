@@ -1,8 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import logo from '../../assets/icon.png';
+import { Icon } from './ui';
 
-export function Titlebar({name,onError,onMaximized}:{name?:string;onError:(message:string)=>void;onMaximized:(value:boolean)=>void}) {
+export interface Tab {file:string;name:string}
+
+export function Titlebar({name,tabs,active,onSelect,onClose,onHome,onError,onMaximized}:{name?:string;tabs:Tab[];active?:string;onSelect:(file:string)=>void;onClose:(file:string)=>void;onHome:()=>void;onError:(message:string)=>void;onMaximized:(value:boolean)=>void}) {
   const [maximized,setMaximized]=useState(false);
   useEffect(()=>{
     const window=getCurrentWindow();let disposed=false;let unlisten=()=>{};
@@ -24,7 +27,19 @@ export function Titlebar({name,onError,onMaximized}:{name?:string;onError:(messa
   const run=(action:()=>Promise<void>)=>void action().catch(error=>onError(String(error)));
   return <header className="titlebar">
     <div className="titlebar-drag" onMouseDown={event=>{if(event.button!==0)return;run(()=>event.detail===2?getCurrentWindow().toggleMaximize():getCurrentWindow().startDragging());}}>
-      <div className="app-title"><img src={logo} width="20" height="20" alt=""/><span>Board+</span>{name&&<><span className="title-separator">/</span><span className="window-board-name">{name}</span></>}</div>
+      {tabs.length||name?<div className="titlebar-tabs"><img src={logo} width="20" height="20" alt=""/>
+        {/* Tabs and Home stop mousedown so clicking them neither drags nor (double click) maximizes the window. */}
+        <nav className="tabs" aria-label="Open boards" onMouseDown={event=>event.stopPropagation()}>
+          <button className={`tab-home ${active?'':'is-active'}`} title="Home" aria-label="Home" onClick={onHome}><Icon name="home"/></button>
+          {tabs.map(tab=><div key={tab.file} role="tab" aria-selected={tab.file===active} className={`tab ${tab.file===active?'is-active':''}`} title={tab.name}
+            onMouseDown={event=>{if(event.button===1)event.preventDefault();}} onClick={()=>onSelect(tab.file)} onAuxClick={event=>{if(event.button===1)onClose(tab.file);}}>
+            <span className="tab-name">{tab.name}</span>
+            <button className="tab-close" title="Close tab" aria-label={`Close ${tab.name}`} onClick={event=>{event.stopPropagation();onClose(tab.file);}}><Icon name="x"/></button>
+          </div>)}
+          {/* A board shown outside the tabs (a read-only preview) still gets its name. */}
+          {name&&!tabs.some(t=>t.file===active)&&<div className="tab is-active"><span className="tab-name">{name}</span></div>}
+        </nav></div>
+      :<div className="app-title"><img src={logo} width="20" height="20" alt=""/><span>Board+</span>{name&&<><span className="title-separator">/</span><span className="window-board-name">{name}</span></>}</div>}
     </div>
     <div ref={lights} className="lights" aria-label="Window controls">
       <button className="l-min" title="Minimize" aria-label="Minimize" onClick={()=>run(()=>getCurrentWindow().minimize())}/>

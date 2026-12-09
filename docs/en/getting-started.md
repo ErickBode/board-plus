@@ -4,12 +4,20 @@
 
 ## Library (Home)
 
-Board+ opens on your library. **Ctrl+O** comes back to it from any board.
+Board+ opens on your library, or on the board you left open last time. **Ctrl+O** comes back to it from any board.
 
 - **New board** (**Ctrl+N**) creates a board in the folder you are looking at.
 - **Folders** in the sidebar can have subfolders. Use **+** to create one and the **⋮** menu to add a subfolder, rename or delete it. Drag boards or folders onto a folder to move them.
 - Each board card has a **⋮** menu to pin it to the top, rename, duplicate, move to a folder or delete it. Deleted boards go to the Windows Recycle Bin.
 - Search and sort sit at the top of the library.
+
+## Tabs
+
+Every board you open gets a tab in the title bar, and the house icon next to them goes back to the library.
+
+- Clicking a board in the library opens it in place of the last tab you were on. **Ctrl+click** or middle-click opens it in a new tab.
+- **Ctrl+Tab** / **Ctrl+Shift+Tab** switch tabs and **Ctrl+W** closes the current one (middle-click also closes a tab). Each tab keeps its view and undo history.
+- Open tabs come back the next time you start Board+.
 
 ## Drawing
 

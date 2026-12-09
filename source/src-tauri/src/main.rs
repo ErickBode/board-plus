@@ -300,8 +300,9 @@ fn new_board(name:String,folder:Option<String>,state:State<AppState>) -> ApiResu
     Ok(path.file_name().unwrap().to_string_lossy().into_owned())
 }
 #[tauri::command]
-fn manage_board(file:String, action:String, name:Option<String>,state:State<AppState>) -> ApiResult<()> {
-    let mut b=state.0.lock().map_err(error)?;
+/// Returns the board's new file name after a rename.
+fn manage_board(file:String, action:String, name:Option<String>,state:State<AppState>) -> ApiResult<Option<String>> {
+    let mut b=state.0.lock().map_err(error)?;let mut renamed=None;
     let path=board_path(&b,&file).map_err(error)?;
     folders::backup(&b).map_err(error)?;
     match action.as_str() {
@@ -319,11 +320,11 @@ fn manage_board(file:String, action:String, name:Option<String>,state:State<AppS
             let target=io::library::free_path(&b.paths.boards,&io::library::sanitize(&new_name));
             writable(&target,Path::new(&b.settings.vault_path)).map_err(error)?;
             atomic_write(&target,lossless_text(&raw).map_err(error)?.as_bytes()).map_err(error)?;
-            if action=="rename" { std::fs::remove_file(&path).map_err(error)?; let to=target.file_name().and_then(|n| n.to_str()).map(str::to_string); io::library::rename_recent(&b.paths,&file,to.as_deref()); rename_pin(&mut b,&file,to.as_deref()); }
+            if action=="rename" { std::fs::remove_file(&path).map_err(error)?; let to=target.file_name().and_then(|n| n.to_str()).map(str::to_string); io::library::rename_recent(&b.paths,&file,to.as_deref()); rename_pin(&mut b,&file,to.as_deref()); renamed=to; }
         }
         _=>return Err("Invalid action".into())
     }
-    b.docs.remove(&file);Ok(())
+    b.docs.remove(&file);Ok(renamed)
 }
 /// Pins follow a renamed board and disappear with a deleted one.
 fn rename_pin(b:&mut Backend,from:&str,to:Option<&str>){

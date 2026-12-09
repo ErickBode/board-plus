@@ -14,6 +14,7 @@
 - **Setas ligadas** que acompanham as formas que conectam (retas, curvas ou em ângulo).
 - **Cards de nota** que mostram Markdown, escritos no próprio board ou trazidos de um vault do Obsidian.
 - **Biblioteca** com pastas e subpastas, busca, boards fixados e recentes, e miniaturas.
+- **Abas** para manter vários boards abertos, restauradas quando você abre o app de novo.
 - **Rápido em boards grandes**: a renderização na GPU (WebGL) mantém milhares de elementos fluidos.
 - **Integração com o Obsidian (opcional)**: notas e imagens do vault e importação de desenhos do Excalidraw e de arquivos `.canvas`. O Board+ só lê o vault.
 - **Pronto para IA**: o Claude cria e edita boards pelo [servidor MCP](docs/pt-BR/mcp.md) embutido.

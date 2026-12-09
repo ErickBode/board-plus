@@ -14,6 +14,7 @@
 - **Connected arrows** that follow the shapes they link (straight, curved or elbow).
 - **Note cards** that render Markdown, written in the board or embedded from an Obsidian vault.
 - **Library** with folders and subfolders, search, pinned and recent boards, and thumbnails.
+- **Tabs** to keep several boards open, restored when you start the app again.
 - **Fast on big boards**: GPU rendering (WebGL) keeps thousands of elements smooth.
 - **Obsidian friendly (optional)**: embed notes and images from your vault and import Excalidraw drawings and `.canvas` files. Board+ only reads the vault.
 - **AI ready**: Claude can create and edit boards through the built-in [MCP server](docs/en/mcp.md).

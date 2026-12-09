@@ -1,6 +1,6 @@
 import { forwardRef,useEffect,useImperativeHandle,useReducer,useRef,useState } from 'react';
 import { listen } from '@tauri-apps/api/event';
-import type { Board,Loaded,Settings,Shortcut,Tool,Point,LinkTarget,StoredImage,Rect } from '../lib/types';
+import type { Board,Loaded,Settings,Shortcut,Tool,Point,LinkTarget,StoredImage,Rect,Camera } from '../lib/types';
 import { clone,fontFamily,DEFAULT_GRID_STYLE,type GridStyle } from '../lib/types';
 import { invoke } from '../lib/backend';
 import { imageAddress,dataBytes } from '../lib/drop';
@@ -18,14 +18,15 @@ import { findMatches } from '../lib/find';
 import type { ColorKey } from './Properties';
 import { runBenchmark } from '../canvas/benchmark';
 import { runFeatureStress } from '../canvas/featureStress';
-export interface Session {file:string;editor:Editor;loaded:Loaded;renderer?:BoardRenderer;readonly?:boolean;openedAt?:number;loadedAt?:number}
+/** `camera` is the view when the board's tab was left, restored when it is shown again. */
+export interface Session {file:string;editor:Editor;loaded:Loaded;renderer?:BoardRenderer;readonly?:boolean;openedAt?:number;loadedAt?:number;camera?:Camera;usedAt?:number}
 let fontLoads:Map<string,Promise<FontFace[]>>|undefined;
 export function prepareFonts(){
   fontLoads??=new Map(['Excalifont','Nunito','JetBrains Mono NL','Virgil','Liberation Sans','Cascadia','Lilita One','Comic Shanns'].map(font=>[font,document.fonts.load(`20px "${font}"`)]));
   return fontLoads;
 }
 export interface CanvasHandle {flush:()=>Promise<void>;action:(id:string,shift?:boolean)=>void;escape:()=>boolean;renderer?:BoardRenderer;editor:Editor;capture:(rect?:Rect)=>Promise<{png:string;width:number;height:number;rect:Rect}>}
-interface Props {session:Session;settings:Settings;shortcuts:Shortcut[];args:string[];onHome:()=>void;onSettings:()=>void;onShortcuts:()=>void;onLink:(t:LinkTarget)=>void;toast:(s:string)=>void;onReady?:()=>void;onPreferences?:(patch:Partial<Settings>)=>void}
+interface Props {session:Session;settings:Settings;shortcuts:Shortcut[];args:string[];onHome:()=>void;onSettings:()=>void;onShortcuts:()=>void;onLink:(t:LinkTarget)=>void;toast:(s:string)=>void;onReady?:()=>void;keep?:(session:Session)=>boolean;onPreferences?:(patch:Partial<Settings>)=>void}
 const tools:{tool:Tool;icon:string;label:string;badge?:string}[]=[{tool:'hand',icon:'hand-stop',label:'Hand'},{tool:'select',icon:'pointer',label:'Selection',badge:'1'},{tool:'lasso',icon:'lasso',label:'Lasso selection'},{tool:'rectangle',icon:'square',label:'Rectangle',badge:'2'},{tool:'diamond',icon:'square-rotated',label:'Diamond',badge:'3'},{tool:'ellipse',icon:'circle',label:'Ellipse',badge:'4'},{tool:'arrow',icon:'arrow-right',label:'Arrow',badge:'5'},{tool:'line',icon:'minus',label:'Line',badge:'6'},{tool:'pencil',icon:'pencil',label:'Draw',badge:'7'},{tool:'text',icon:'letter-a',label:'Text',badge:'8'},{tool:'image',icon:'photo',label:'Image',badge:'9'},{tool:'eraser',icon:'eraser',label:'Eraser',badge:'0'}];
 const actionTool:Record<string,Tool>={selectTool:'select',lassoTool:'lasso',rectangleTool:'rectangle',diamondTool:'diamond',ellipseTool:'ellipse',arrowTool:'arrow',lineTool:'line',pencilTool:'pencil',textTool:'text',imageTool:'image',eraserTool:'eraser'};
 export const Canvas=forwardRef<CanvasHandle,Props>(function Canvas(props,ref){
@@ -167,7 +168,7 @@ export const Canvas=forwardRef<CanvasHandle,Props>(function Canvas(props,ref){
   useImperativeHandle(ref,()=>({flush,action,escape,get renderer(){return r.current;},editor:ed,capture}));
   useEffect(()=>{
     session.loaded.profile??={};session.loaded.profile.renderWaitMs=performance.now()-(session.loadedAt??performance.now());
-    disposed.current=false;const renderer=session.renderer??new BoardRenderer();r.current=renderer;renderer.gridStyle={...DEFAULT_GRID_STYLE,...propsRef.current.settings.grid};let unlisten:()=>void=()=>{};let lastStats=0,lastZoom=0,active=true;
+    disposed.current=false;const renderer=session.renderer&&!session.renderer.disposed?session.renderer:new BoardRenderer();r.current=renderer;if(!session.readonly)session.renderer=renderer;renderer.gridStyle={...DEFAULT_GRID_STYLE,...propsRef.current.settings.grid};let unlisten:()=>void=()=>{};let lastStats=0,lastZoom=0,active=true;
     const indexIds=new Set(session.loaded.board.elements.map(e=>e.id));let updating=false;
     ed.onChange=changedIds=>{renderer.selected=ed.shownSelection;renderer.box=ed.boxRect;renderer.lasso=ed.lassoPath;renderer.cropping=ed.cropping;renderer.erasing=ed.erasing;renderer.trail=ed.eraserTrail;renderer.guides=ed.guides;renderer.connectHint=ed.connectHint;renderer.editing=ed.text?.id;renderer.sync(ed.board,ed.revision,changedIds,ed.byId);if(!ed.gesture||ed.gesture.type==='box')force();scheduleSave();
       if(!updating&&ed.board.elements.some(e=>(e.type==='image'||e.type==='embeddable')&&!indexIds.has(e.id))){updating=true;void invoke<Record<string,Loaded['media'][string]>>('refresh_document',{file:session.file,board:ed.board}).then(media=>{renderer.media=media;for(const e of ed.board.elements)indexIds.add(e.id);renderer.invalidate();}).catch(e=>toast(String(e))).finally(()=>{updating=false;});}};
@@ -178,11 +179,13 @@ export const Canvas=forwardRef<CanvasHandle,Props>(function Canvas(props,ref){
       void Promise.all(fontLoads.values()).catch(error=>toast(String(error)));
       const setup=performance.now();
       await Promise.all([renderer.init(host.current!).then(()=>{session.loaded.profile!.pixiInitMs=performance.now()-setup;}),Promise.all([...fonts].map(font=>fontLoads.get(font))).then(()=>{session.loaded.profile!.fontsMs=performance.now()-setup;})]);
-      if(!active)return;renderer.setBoard(session.file,ed.board,session.loaded.media);
+      if(!active)return;const reused=renderer.file===session.file&&!!renderer.board;if(!reused)renderer.setBoard(session.file,ed.board,session.loaded.media);
       const layer=new Notes(renderer,notesHost.current!);notes.current=layer;layer.onLink=t=>propsRef.current.onLink(t);layer.onError=toast;
       renderer.selected=ed.shownSelection;renderer.sync(ed.board,ed.revision);
       const view=props.args.find(a=>a.startsWith('--view='))?.slice(7).split(',').map(Number);
       if(view?.length===3&&view.every(Number.isFinite))renderer.camera={x:view[0]-renderer.width/(2*view[2]),y:view[1]-renderer.height/(2*view[2]),zoom:view[2]};
+      else if(reused){}
+      else if(session.camera&&!automated)renderer.camera={...session.camera};
       else if(automated||(!ed.board.edited&&ed.board.elements.length))renderer.fit();
       void listen<string>('notes-changed',e=>{if(e.payload===session.file)layer.reload();}).then(stop=>{if(active)unlisten=stop;else stop();}).catch(error=>toast(String(error)));
       renderer.invalidate();setReady(true);propsRef.current.onReady?.();
@@ -196,7 +199,7 @@ export const Canvas=forwardRef<CanvasHandle,Props>(function Canvas(props,ref){
     const reset=()=>{holdHand.current=false;pan.current=undefined;if(ed.gesture)ed.release(renderer.worldPoint(cursor.current),6/renderer.camera.zoom);renderer.invalidate();};
     const keyup=(e:KeyboardEvent)=>{if((propsRef.current.settings.shortcuts.holdHand??propsRef.current.shortcuts.find(s=>s.id==='holdHand')?.defaults??['Space']).some(k=>k.split('+').at(-1)===e.code)){holdHand.current=false;if(toolRef.current!=='hand'&&pan.current?.button===0)pan.current=undefined;}};
     window.addEventListener('blur',reset);window.addEventListener('keyup',keyup);
-    return()=>{active=false;disposed.current=true;clearTimeout(saveTimer.current);ed.onChange=()=>{};unlisten();window.removeEventListener('blur',reset);window.removeEventListener('keyup',keyup);notes.current?.dispose();notes.current=undefined;renderer.dispose();r.current=undefined;};
+    return()=>{if(renderer.board)session.camera={...renderer.camera};active=false;disposed.current=true;clearTimeout(saveTimer.current);ed.onChange=()=>{};unlisten();window.removeEventListener('blur',reset);window.removeEventListener('keyup',keyup);notes.current?.dispose();notes.current=undefined;if(!session.readonly&&propsRef.current.keep?.(session))renderer.detach();else renderer.dispose();r.current=undefined;};
   },[session]);
   const gridStyle:GridStyle={...DEFAULT_GRID_STYLE,...props.settings.grid},gridKey=JSON.stringify(gridStyle);
   useEffect(()=>{const renderer=r.current;if(!renderer)return;renderer.gridStyle=gridStyle;renderer.invalidate();},[gridKey]);
@@ -324,7 +327,7 @@ export const Canvas=forwardRef<CanvasHandle,Props>(function Canvas(props,ref){
   return <div className={`board-surface ${tool==='hand'?'hand':tool==='select'?'select':tool==='eraser'?'drawing erasing':'drawing'}${picking?' picking':''}`} onPointerDown={down} onDoubleClick={doubleClick} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{pan.current=undefined;ed.cancel();}} onLostPointerCapture={()=>{if(ed.gesture&&r.current)ed.release(r.current.worldPoint(cursor.current),6/r.current.camera.zoom);pan.current=undefined;}} onContextMenu={contextMenu} onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect=lockedRef.current?'none':'copy';}} onDrop={e=>void drop(e)}>
     <div className="webgl-host" ref={host}/><div className="notes-host" ref={notesHost}/>
     {!ready&&<div className="canvas-loading">Opening board…</div>}
-    {!hidden&&<><div className="canvas-top-left island"><IconButton icon="home" title="Home" onClick={props.onHome}/></div>
+    {!hidden&&<>
       {find&&<div className="find-box island" role="search"><input ref={findInput} autoFocus spellCheck={false} placeholder="Find on canvas" aria-label="Find on canvas" value={find.query}
         onChange={e=>setFind({query:e.target.value,index:0})} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();showMatch(find.index+(e.shiftKey?-1:matches.length&&ed.selected.has(matches[find.index]?.id)?1:0));}else if(e.key==='Escape'){e.preventDefault();setFind(undefined);}}}/>
         <span className="count">{find.query.trim()?matches.length?`${find.index+1}/${matches.length}`:'0/0':''}</span>

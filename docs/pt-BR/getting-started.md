@@ -4,12 +4,20 @@
 
 ## Biblioteca (Home)
 
-O Board+ abre na sua biblioteca. **Ctrl+O** volta para ela de qualquer board.
+O Board+ abre na sua biblioteca, ou no board que ficou aberto da última vez. **Ctrl+O** volta para ela de qualquer board.
 
 - **New board** (**Ctrl+N**) cria um board na pasta que você está vendo.
 - As **pastas** da barra lateral podem ter subpastas. Use **+** para criar uma e o menu **⋮** para criar subpasta, renomear ou apagar. Arraste boards ou pastas para cima de uma pasta para movê-los.
 - Cada card de board tem um menu **⋮** para fixar no topo, renomear, duplicar, mover para uma pasta ou apagar. Boards apagados vão para a Lixeira do Windows.
 - A busca e a ordenação ficam no alto da biblioteca.
+
+## Abas
+
+Cada board aberto ganha uma aba na barra de título, e o ícone de casa ao lado delas volta para a biblioteca.
+
+- Clicar num board da biblioteca abre ele no lugar da última aba em que você estava. **Ctrl+clique** ou clique do meio abre numa aba nova.
+- **Ctrl+Tab** / **Ctrl+Shift+Tab** trocam de aba e **Ctrl+W** fecha a atual (o clique do meio também fecha uma aba). Cada aba guarda a sua visão e o histórico de desfazer.
+- As abas abertas voltam na próxima vez que você abrir o Board+.
 
 ## Desenhar
 

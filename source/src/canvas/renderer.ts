@@ -43,6 +43,9 @@ function dashedRoundRect(g:Graphics,x:number,y:number,w:number,h:number,r:number
   let on=true,left=dash;for(let i=1;i<pts.length;i++){let [ax,ay]=pts[i-1];const [bx,by]=pts[i];let len=Math.hypot(bx-ax,by-ay);
     while(len>0){const step=Math.min(left,len),t=step/len,nx=ax+(bx-ax)*t,ny=ay+(by-ay)*t;if(on)g.moveTo(ax,ay).lineTo(nx,ny);ax=nx;ay=ny;len-=step;left-=step;if(left<=0){on=!on;left=on?dash:gap;}}}
 }
+/** `destroy(true)` also releases Pixi's global pools (batches...), which other live renderers (the next board's, prepared while
+ *  this one is shown) still use: a destroyed batch handed out again threw "Cannot read properties of null (reading 'clear')". */
+const KEEP_GLOBALS={removeView:true,releaseGlobalResources:false};
 export interface FrameStats {cpuMs:number;visible:number;total:number;textureMB:number;pending:number}
 export class BoardRenderer {
   /** GPU upload budget per frame: newly decoded image levels are swapped in a few at a time, so a burst of arrivals cannot stall one frame. */
@@ -60,7 +63,7 @@ export class BoardRenderer {
   linkAt(p:Point){return [...this.linkRects].reverse().find(v=>p[0]>=v.rect[0]&&p[1]>=v.rect[1]&&p[0]<=v.rect[2]&&p[1]<=v.rect[3])?.e;}
   prepare(){
     this.initialization??=this.app.init({width:1,height:1,resolution:this.dpr,autoDensity:true,preference:'webgl',antialias:true,autoStart:false,sharedTicker:false,backgroundAlpha:1,powerPreference:'high-performance',eventMode:'none'}).then(()=>{
-      if(this.disposed)this.app.destroy(true,{children:true});
+      if(this.disposed)this.app.destroy(KEEP_GLOBALS,{children:true});
       else {
         // Compile the shared graphics pipeline while the board/font requests are in flight.
         const warmup=new Graphics().rect(0,0,1,1).fill('#fff');
@@ -71,13 +74,13 @@ export class BoardRenderer {
     return this.initialization;
   }
   async init(host:HTMLElement,width?:number,height?:number){
+    if(this.ready&&!width){this.attach(host);return;}
     this.width=width??host.clientWidth;this.height=height??host.clientHeight;
     await this.prepare();
     if(this.disposed)return;
     this.app.renderer.resize(this.width,this.height,this.dpr);
     host.appendChild(this.app.canvas);this.eraserTrail.filters=[new AlphaFilter({alpha:.2})];this.gridLayer.addChild(this.dots.mesh,this.grid);this.app.stage.addChild(this.gridLayer,this.world,this.marks,this.selection,this.eraserTrail);this.world.sortableChildren=true;this.ready=true;
-    if(!width)this.observer=new ResizeObserver(()=>{this.width=host.clientWidth;this.height=host.clientHeight;this.dpr=devicePixelRatio;this.app.renderer.resize(this.width,this.height,this.dpr);this.invalidate();});
-    this.observer?.observe(host);
+    if(!width)this.observe(host);
     this.app.canvas.addEventListener('webglcontextrestored',()=>this.invalidate());this.invalidate();
   }
   setBoard(file:string,board:Board,media:Record<string,Media>){this.clearNodes();this.file=file;this.board=board;this.camera={...board.camera};this.media=media;this.index.rebuild(board.elements);this.revision=-1;this.invalidate();}
@@ -261,5 +264,9 @@ export class BoardRenderer {
   /** `overlay=false` renders the scene only, like the native `--render`. */
   async capture(overlay=true):Promise<Blob>{this.draw();this.selection.visible=this.marks.visible=this.gridLayer.visible=overlay;const canvas=this.app.renderer.extract.canvas({target:this.app.stage,frame:new Rectangle(0,0,this.width,this.height),resolution:1,clearColor:this.app.renderer.background.color});this.selection.visible=this.marks.visible=this.gridLayer.visible=true;return new Promise((resolve,reject)=>{(canvas as HTMLCanvasElement).toBlob(b=>b?resolve(b):reject(Error('Capture failed')),'image/png');});}
   clearNodes(){for(const n of this.nodes.values())destroyNode(n);this.nodes.clear();this.marks.removeChildren().forEach(c=>c.destroy());this.markCache.clear();this.textures.dispose();this.textures=new ImageTextures();}
-  dispose(){if(this.disposed)return;this.disposed=true;cancelAnimationFrame(this.raf);clearTimeout(this.settleTimer);this.observer?.disconnect();this.clearNodes();if(this.prepared)this.app.destroy(true,{children:true});}
+  private observe(host:HTMLElement){this.observer?.disconnect();this.observer=new ResizeObserver(()=>{this.width=host.clientWidth;this.height=host.clientHeight;this.dpr=devicePixelRatio;this.app.renderer.resize(this.width,this.height,this.dpr);this.invalidate();});this.observer.observe(host);}
+  /** A background tab keeps its renderer (scene, textures, camera): `detach` takes the canvas out of the page and stops drawing, `attach` puts it back. */
+  detach(){if(this.disposed)return;cancelAnimationFrame(this.raf);this.raf=0;clearTimeout(this.settleTimer);this.settleTimer=undefined;this.observer?.disconnect();this.observer=undefined;if(this.ready)this.app.canvas.remove();}
+  attach(host:HTMLElement){this.width=host.clientWidth;this.height=host.clientHeight;this.dpr=devicePixelRatio;this.app.renderer.resize(this.width,this.height,this.dpr);host.appendChild(this.app.canvas);this.observe(host);this.dirty=true;this.invalidate();}
+  dispose(){if(this.disposed)return;this.disposed=true;cancelAnimationFrame(this.raf);clearTimeout(this.settleTimer);this.observer?.disconnect();this.clearNodes();if(this.prepared)this.app.destroy(KEEP_GLOBALS,{children:true});}
 }

@@ -31,6 +31,9 @@ pub enum Action {
     MoveDown,
     Home,
     NewBoard,
+    NextTab,
+    PreviousTab,
+    CloseTab,
     Settings,
     ToggleHand,
     HoldHand,
@@ -67,7 +70,7 @@ pub enum Action {
 }
 
 impl Action {
-    pub const ALL: [Action; 64] = [
+    pub const ALL: [Action; 67] = [
         Action::RectangleTool,
         Action::DiamondTool,
         Action::EllipseTool,
@@ -99,6 +102,9 @@ impl Action {
         Action::MoveDown,
         Action::Home,
         Action::NewBoard,
+        Action::NextTab,
+        Action::PreviousTab,
+        Action::CloseTab,
         Action::Settings,
         Action::SelectTool,
         Action::ToggleHand,
@@ -168,6 +174,9 @@ impl Action {
             Action::MoveDown => "moveDown",
             Action::Home => "home",
             Action::NewBoard => "newBoard",
+            Action::NextTab => "nextTab",
+            Action::PreviousTab => "previousTab",
+            Action::CloseTab => "closeTab",
             Action::Settings => "settings",
             Action::ToggleHand => "toggleHand",
             Action::HoldHand => "holdHand",
@@ -237,6 +246,9 @@ impl Action {
             Action::MoveDown => "Move down",
             Action::Home => "Back to home",
             Action::NewBoard => "New board",
+            Action::NextTab => "Next tab",
+            Action::PreviousTab => "Previous tab",
+            Action::CloseTab => "Close tab",
             Action::Settings => "Open settings",
             Action::ToggleHand => "Hand tool (toggle)",
             Action::HoldHand => "Temporary hand (hold)",
@@ -306,6 +318,9 @@ impl Action {
             Action::MoveDown => &["ArrowDown","Shift+ArrowDown"],
             Action::Home => &["Ctrl+KeyO"],
             Action::NewBoard => &["Ctrl+KeyN"],
+            Action::NextTab => &["Ctrl+Tab", "Ctrl+PageDown"],
+            Action::PreviousTab => &["Ctrl+Shift+Tab", "Ctrl+PageUp"],
+            Action::CloseTab => &["Ctrl+KeyW"],
             Action::Settings => &["Ctrl+Comma"],
             Action::ToggleHand => &["KeyH"],
             Action::HoldHand => &["Space"],
